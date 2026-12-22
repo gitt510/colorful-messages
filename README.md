@@ -4,10 +4,10 @@
 
 | Part of a reply | Look |
 | --- | --- |
-| Heading | green, bold |
-| Bold text | red, bold |
-| Inline code | magenta |
-| Link | blue, underlined |
+| Heading | bright magenta, bold |
+| Bold text | bright red, bold |
+| Inline code | bright green |
+| Link | bright blue, underlined |
 | Table header | bold |
 
 - The colors come from the ANSI 16 palette of the terminal
