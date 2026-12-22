@@ -1,0 +1,8 @@
+{
+  "name": "colorful-messages",
+  "version": "0.1.0",
+  "description": "Color headings, bold text, inline code and links in Claude's replies in the terminal.",
+  "author": { "name": "gitt510", "url": "https://github.com/gitt510" },
+  "repository": "https://github.com/gitt510/colorful-messages",
+  "license": "MIT"
+}
