@@ -1,0 +1,12 @@
+{
+  "name": "colorful-messages",
+  "description": "A Claude Code mod that colors Claude's replies.",
+  "owner": { "name": "gitt510" },
+  "plugins": [
+    {
+      "name": "colorful-messages",
+      "source": "./",
+      "description": "Color headings, bold text, inline code and links in Claude's replies in the terminal."
+    }
+  ]
+}

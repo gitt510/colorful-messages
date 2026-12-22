@@ -1,0 +1,3 @@
+# Type declarations Claude Code writes each time it loads the mod
+.claude-plugin/types/
+.DS_Store
