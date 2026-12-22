@@ -12,10 +12,10 @@ const row = (text: string) =>
 
 test('headings, bold, code and links are colored', async $ => {
   const ui = await $.ui.mount({ ...row('## 見出し\n\n**太字**と `code` と [label](https://example.com)'), surface: 'terminal' })
-  expect((await ui.find({ type: 'Text', text: /^見出し$/ }))?.props.color).toBe('ansi256(2)')
-  expect((await ui.find({ type: 'Text', text: /^太字$/ }))?.props.color).toBe('ansi256(1)')
-  expect((await ui.find({ type: 'Text', text: /^code$/ }))?.props.color).toBe('ansi256(5)')
-  expect((await ui.find({ type: 'Text', text: /^label$/ }))?.props.color).toBe('ansi256(4)')
+  expect((await ui.find({ type: 'Text', text: /^見出し$/ }))?.props.color).toBe('ansi256(13)')
+  expect((await ui.find({ type: 'Text', text: /^太字$/ }))?.props.color).toBe('ansi256(9)')
+  expect((await ui.find({ type: 'Text', text: /^code$/ }))?.props.color).toBe('ansi256(10)')
+  expect((await ui.find({ type: 'Text', text: /^label$/ }))?.props.color).toBe('ansi256(12)')
   await ui.unmount()
 })
 

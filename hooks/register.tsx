@@ -5,10 +5,10 @@ import { type Inline, parseBlocks, parseInline } from './parse'
 // ANSI 16 by palette index, so the terminal's theme picks the shades. A name
 // such as 'magenta' is drawn in a fixed RGB instead.
 const COLORS = {
-  heading: 'ansi256(2)', // green
-  strong: 'ansi256(1)', // red
-  code: 'ansi256(5)', // magenta
-  link: 'ansi256(4)', // blue
+  heading: 'ansi256(13)', // bright magenta
+  strong: 'ansi256(9)', // bright red
+  code: 'ansi256(10)', // bright green
+  link: 'ansi256(12)', // bright blue
 } as const
 
 export const register: Register = on => {
