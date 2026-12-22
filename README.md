@@ -11,6 +11,7 @@
 | Table header | bold |
 
 - The colors come from the ANSI 16 palette of the terminal
+- Inline code inside bold text takes the look of the bold text
 - Code blocks, quotes and table bodies keep the look Claude Code gives them
 - The saved conversation keeps the text Claude wrote
 
