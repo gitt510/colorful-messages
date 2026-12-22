@@ -20,19 +20,20 @@ export const register: Register = on => {
 
     const { Box, Text, Link, Markdown } = $.ui.resolve(e)
 
-    const draw = (nodes: Inline[]): (string | ReturnType<typeof h>)[] =>
+    // Code inside bold takes the bold color, so a bold label stays one color.
+    const draw = (nodes: Inline[], inStrong = false): (string | ReturnType<typeof h>)[] =>
       nodes.map(node => {
         switch (node.kind) {
           case 'text':
             return node.text
           case 'code':
-            return <Text color={COLORS.code}>{node.text}</Text>
+            return inStrong ? node.text : <Text color={COLORS.code}>{node.text}</Text>
           case 'strong':
-            return <Text color={COLORS.strong} weight="bold">{draw(node.children)}</Text>
+            return <Text color={COLORS.strong} weight="bold">{draw(node.children, true)}</Text>
           case 'em':
-            return <Text italic>{draw(node.children)}</Text>
+            return <Text italic>{draw(node.children, inStrong)}</Text>
           case 'link': {
-            const label = <Text color={COLORS.link} underline>{draw(node.children)}</Text>
+            const label = <Text color={COLORS.link} underline>{draw(node.children, inStrong)}</Text>
             // A path is no address the terminal can open, so show it instead.
             return /^[a-z][a-z\d+.-]*:/i.test(node.href)
               ? <Link href={node.href}>{label}</Link>

@@ -45,6 +45,14 @@ test('marks inside code stay as written', () => {
   ])
 })
 
+test('code inside bold takes the bold color', async $ => {
+  const ui = await $.ui.mount({ ...row('**a `b`** と `c`'), surface: 'terminal' })
+  expect(await ui.find({ type: 'Text', text: /^b$/ })).toBeUndefined()
+  expect((await ui.find({ type: 'Text', text: /^a b$/ }))?.props.color).toBe('ansi256(9)')
+  expect((await ui.find({ type: 'Text', text: /^c$/ }))?.props.color).toBe('ansi256(10)')
+  await ui.unmount()
+})
+
 test('bold may hold code, and plain marks are left alone', () => {
   expect(parseInline('**a `b`**')).toEqual([
     { kind: 'strong', children: [{ kind: 'text', text: 'a ' }, { kind: 'code', text: 'b' }] },
